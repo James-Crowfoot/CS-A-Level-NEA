@@ -8,7 +8,7 @@ def hello_world():
     return "<p>hello world</p>"
 
 
-@app.route('/test') #route that returns below text when root url is accessed. so the /index.html essentially
+@app.route('/test/') #route that returns below text when root url is accessed. so the /index.html essentially
 def test():
     return "<p>This is the test page</p>"
 
