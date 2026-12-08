@@ -1,0 +1,19 @@
+SETUP 
+- create venv in windows or linux
+python -m venv neavenv
+
+
+
+RUNNING
+- activate venv
+windows:   neavenv\Scripts\activate
+linux:     source neavenv/bin/activate
+
+
+
+
+
+
+
+DEACTIVATION
+deactivate
