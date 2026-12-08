@@ -1,11 +1,11 @@
-from flask import Flask
+from flask import Flask, render_template
 
 app = Flask(__name__)
 __name__ = 'main'
 
 @app.route('/') #route that returns below text when root url is accessed. so the /index.html essentially
 def hello_world():
-    return "<p>hello world</p>"
+    return render_template("index.html")
 
 
 @app.route('/test/') #route that returns below text when root url is accessed. so the /index.html essentially
