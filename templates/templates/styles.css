@@ -1,0 +1,17 @@
+/*standard desktop stying*/
+body { 
+    background-color: #fffff2;
+    color: #202628;
+    font-family: 'Gill Sans', 'Gill Sans MT', Helvetica, sans-serif;
+    /* font-size: 2vw; */
+}
+
+/* MOBILE STYLING */
+@media (max-width: 480px) {
+    /*Put mobile specific styling here*/
+}
+/* TABLET STYLING*/
+@media (max-width: 768px) and (min-width: 381px){
+    /*Put Tablet specific styling*/
+}
+
