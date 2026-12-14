@@ -24,16 +24,10 @@ body {
   text-decoration: none;
 }
 
-/* Active/current link */
-.navigation a.active {
-  background-color: #FFCF00;
-  color: #000000;
-}
-
 /* Links on mouse-over */
 .navigation a:hover:not(.active) {
-  background-color: #555;
-  color: white;
+  background-color: #009CD6;
+  color: #202628;
 }
 
 /* Page content. The value of the margin-left property should match the value of the sidebar's width property */
@@ -46,6 +40,13 @@ div.content {
 /* MOBILE STYLING */
 @media (max-width: 480px) {
     /*Put mobile specific styling here*/
+    .sidebar {
+        width: 100%; /*Switches the nav bar from being vertical to horizontal*/
+        height: auto;
+        position: relative;
+    }
+    .sidebar a {float: left;}
+    div.content {margin-left: 0;}
 }
 /* TABLET STYLING*/
 @media (max-width: 768px) and (min-width: 381px){
