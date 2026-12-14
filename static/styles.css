@@ -40,12 +40,12 @@ div.content {
 /* MOBILE STYLING */
 @media (max-width: 480px) {
     /*Put mobile specific styling here*/
-    .sidebar {
+    .navigation {
         width: 100%; /*Switches the nav bar from being vertical to horizontal*/
         height: auto;
         position: relative;
     }
-    .sidebar a {float: left;}
+    .navigation a {float: left;}
     div.content {margin-left: 0;}
 }
 /* TABLET STYLING*/
