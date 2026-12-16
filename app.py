@@ -1,16 +1,41 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, Response
+from bootmessages import *
+from colorama import Fore
 
 app = Flask(__name__)
 __name__ = 'main'
 
-@app.route('/') #route that returns below text when root url is accessed. so the /index.html essentially
-def hello_world():
-    return render_template("index.html")
+@app.route('/') 
+def index():
+    return render_template("index.html") #returns index.html when root url accessed
 
+@app.route('/monitoring') 
+def monitoring():
+    return render_template("monitoring.html") #returns monitoring.html when /monitoring is accessed
 
-@app.route('/test/') #route that returns below text when root url is accessed. so the /index.html essentially
+@app.route('/nodes') 
+def nodes():
+    return render_template("nodes.html")
+
+@app.route('/server') 
+def server():
+    return render_template("server.html")
+
+@app.route('/settings') 
+def settings():
+    return render_template("settings.html")
+
+@app.route('/setup') 
+def setup():
+    return render_template("setup.html")
+
+@app.route('/test') 
 def test():
     return "<p>This is the test page</p>"
+
+@app.route('/418')
+def im_a_teapot():
+    return Response("I am a teapot 🫖",status=418)
 
 # Planning - https://www.geeksforgeeks.org/python/flask-app-routing/ https://www.geeksforgeeks.org/python/flask-app-routing/
 # Can I use POST requests to Flask to send data? I assume I can
@@ -38,4 +63,5 @@ def node_data(nodeip,data):
 #return url_for("profile", username="alice") redirects to somewhere else
 
 if __name__ == 'main': #ensures that this file is being run directly
+    print(startup_image())
     app.run(debug = True)
