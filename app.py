@@ -1,9 +1,16 @@
 from flask import Flask, render_template, Response
 from bootmessages import *
 from colorama import Fore
+import sys
+import psutil
+from math import trunc
 
 app = Flask(__name__)
 __name__ = 'main'
+
+# Identify operating system for OS Specific hardware functions.
+os_platform = sys.platform # Windows: win32, linux: linux
+print("OS platform:", sys.platform)
 
 @app.route('/') 
 def index():
@@ -19,7 +26,29 @@ def nodes():
 
 @app.route('/server') 
 def server():
-    return render_template("server.html")
+    # Placeholder fallback values 
+    cpu_temp = 00 # mmmmmm crispy fresh
+    ram_usage = 00 #100%!!! take that sam altman, I paid for the whole ram, I will use the whole ram
+    ram_total = 0
+    ram_percent = 0
+    
+    ram = psutil.virtual_memory()
+    ram_percent = ram.percent
+    print(ram.used)
+    ram_usage = round(ram.used / (10**9), 2) #convert to gigabytes
+    ram_total = trunc(((ram.used / ram.percent)*100)/(10**9)) # calculate 1% of total ram and multiply by 100 to get a roughly the total ram, then converts to GB
+    ram_usage = round(ram_usage/(10**9),2) #converts ram to gigabytes and rounds to 2 decimal places
+    
+
+    #FInd CPU Temp method for windows?
+    
+    stats = {
+    'cpu_temp': cpu_temp,
+    'ram_usage': ram_usage,
+    'ram_total': ram_total,
+    'ram_percent': ram_percent,
+    }
+    return render_template("server.html",**stats) #passing in the dictionary with the server stats to use in the html
 
 @app.route('/settings') 
 def settings():
