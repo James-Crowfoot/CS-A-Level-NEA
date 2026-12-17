@@ -35,9 +35,10 @@ def server():
     ram = psutil.virtual_memory()
     ram_percent = ram.percent
     print(ram.used)
-    ram_usage = round(ram.used / (10**9), 2) #convert to gigabytes
-    ram_total = trunc(((ram.used / ram.percent)*100)/(10**9)) # calculate 1% of total ram and multiply by 100 to get a roughly the total ram, then converts to GB
-    ram_usage = round(ram_usage/(10**9),2) #converts ram to gigabytes and rounds to 2 decimal places
+    ram_usage = round(ram.used, 2) 
+    ram_total = trunc(((ram.used / ram.percent)*100)/(10**9)) # calculate 1% of total ram and multiply by 100 to get a roughly the total ram
+    ram_usage = round(ram_usage/(10**9),2) # convert to gigabytes
+    
     
 
     #FInd CPU Temp method for windows?
