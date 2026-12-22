@@ -29,10 +29,8 @@ def nodes():
 
 @app.route('/server') 
 def server():
-    
-    
     stats = get_system_stats()
-    
+
     return render_template("server.html",**stats) #passing in the dictionary with the server stats to use in the html
 
 @app.route('/settings') 
@@ -78,4 +76,4 @@ def node_data(nodeip,data):
 
 if __name__ == 'main': #ensures that this file is being run directly
     print(startup_image())
-    app.run(debug = True, host="0.0.0.0")
+    app.run(debug = True, host="0.0.0.0") #hosts to entire LAN, and shows extra debug statements when run
