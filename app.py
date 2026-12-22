@@ -5,6 +5,9 @@ import sys
 import psutil
 from math import trunc
 
+# Self made external subroutines to streamline code and modulise it
+from systemMonitor import * # Fetches all subroutines from systemMonitor.py
+
 app = Flask(__name__)
 __name__ = 'main'
 
@@ -26,29 +29,10 @@ def nodes():
 
 @app.route('/server') 
 def server():
-    # Placeholder fallback values 
-    cpu_temp = 00 # mmmmmm crispy fresh
-    ram_usage = 00 #100%!!! take that sam altman, I paid for the whole ram, I will use the whole ram
-    ram_total = 0
-    ram_percent = 0
-    
-    ram = psutil.virtual_memory()
-    ram_percent = ram.percent
-    print(ram.used)
-    ram_usage = round(ram.used, 2) 
-    ram_total = trunc(((ram.used / ram.percent)*100)/(10**9)) # calculate 1% of total ram and multiply by 100 to get a roughly the total ram
-    ram_usage = round(ram_usage/(10**9),2) # convert to gigabytes
     
     
-
-    #FInd CPU Temp method for windows?
+    stats = get_system_stats()
     
-    stats = {
-    'cpu_temp': cpu_temp,
-    'ram_usage': ram_usage,
-    'ram_total': ram_total,
-    'ram_percent': ram_percent,
-    }
     return render_template("server.html",**stats) #passing in the dictionary with the server stats to use in the html
 
 @app.route('/settings') 
@@ -94,4 +78,4 @@ def node_data(nodeip,data):
 
 if __name__ == 'main': #ensures that this file is being run directly
     print(startup_image())
-    app.run(debug = True)
+    app.run(debug = True, host="0.0.0.0")

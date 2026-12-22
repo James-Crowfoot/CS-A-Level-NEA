@@ -3,7 +3,7 @@ body {
     background-color: #fffff2;
     color: #202628;
     font-family: 'Gill Sans', 'Gill Sans MT', Helvetica, sans-serif;
-    /* font-size: 2vw; */
+    font-size: 150%;
 }
 
 .navigation {
@@ -22,6 +22,7 @@ body {
   color: #FFFFF2;
   padding: 16px;
   text-decoration: none;
+  font-size: 100%;
 }
 
 /* Links on mouse-over */
@@ -45,7 +46,15 @@ div.content {
         height: auto;
         position: relative;
     }
-    .navigation a {float: left;}
+    .navigation a {
+      float: left;
+      font-size: 100%;
+    }
+
+    body {
+      font-size: 150%;
+    }
+
     div.content {margin-left: 0;}
 }
 /* TABLET STYLING*/
