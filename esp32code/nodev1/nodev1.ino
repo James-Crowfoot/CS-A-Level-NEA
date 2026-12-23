@@ -10,7 +10,7 @@ const int outputB = 13;
 
 
 const int lightsensor = 35; //The pin numbers of the sensors on the ESP32 GPIOs
-#define DHTPIN 34 //defines DHTPIN as pin 34
+#define DHTPIN 4 //defines DHTPIN as pin 34
 #define DHTTYPE DHT11 //Defines DHTTYPE as a dht11 sensor rather than DHT22
 
 DHT dht(DHTPIN, DHTTYPE);
