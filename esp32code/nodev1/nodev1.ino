@@ -9,7 +9,7 @@ const char* password = "iamahouse2627"; //the password for the respective wifi L
 const int outputA = 12; //assign the number of the GPIO on the ESP32 for the output relays
 const int outputB = 13;
 
-const char* nodefingerprint = "128" //individual code to make each node unique from each other, hardcoded in for now
+const char* nodefingerprint = "128"; //individual code to make each node unique from each other, hardcoded in for now
 
 
 const int lightsensor = 35; //The pin numbers of the sensors on the ESP32 GPIOs
