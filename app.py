@@ -49,10 +49,21 @@ def test():
 def im_a_teapot():
     return Response("I am a teapot 🫖",status=418)
 
-@app.route("/node/<nodeip>/<data>") #this is dynamic so I could do like /node/<nodeip>/<data> right?
-def post(nodeip, data):
-    print( f"Node Request: {nodeip}, Post: {data}")
-    return Response(status=200)
+@app.route("/node/<nodefingerprint>/<data>") 
+def post(nodefingerprint, data):
+    print( f"Node Request: {nodefingerprint}, Post: {data}")
+    
+    # generate checksum from data here
+    checksum_local = 0
+    for char in data:
+        checksum_local += ord(char)
+
+    checksum_local = 0 # set to 0 for testing purposes whilst I am not sending any data.
+    checksum_data = 0 
+    if checksum_local == checksum_data:
+        return Response(status=200) #Success
+    else:
+        return Response(status=400) #Client Error
 
 
 # Planning - https://www.geeksforgeeks.org/python/flask-app-routing/ https://www.geeksforgeeks.org/python/flask-app-routing/
