@@ -36,7 +36,30 @@ void setup() { //this code runs once when it is powered on
 }
 
 void loop() { //runs indefinitely
-    delay(1000); //waits 1 second
+    delay(2000); //waits 1 second
     float tempval = dht.readTemperature(); //reads temperature values
     Serial.println(tempval);
+    String serverPath = serverName +"/" + WiFi.localIP() +"/"+ tempval;
+      
+    // Your Domain name with URL path or IP address with path
+    http.begin(serverPath.c_str());
+      
+    // If you need Node-RED/server authentication, insert user and password below
+    //http.setAuthorization("REPLACE_WITH_SERVER_USERNAME", "REPLACE_WITH_SERVER_PASSWORD");
+      
+    // Send HTTP GET request
+    int httpResponseCode = http.GET();
+      
+    if (httpResponseCode>0) {
+        Serial.print("HTTP Response code: ");
+        Serial.println(httpResponseCode);
+        String payload = http.getString();
+        Serial.println(payload);
+    }
+    else {
+        Serial.print("Error code: ");
+        Serial.println(httpResponseCode);
+    }
+    // Free resources
+    http.end();
 }

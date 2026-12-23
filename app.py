@@ -49,6 +49,12 @@ def test():
 def im_a_teapot():
     return Response("I am a teapot 🫖",status=418)
 
+@app.route("/node/<nodeip>/<data>") #this is dynamic so I could do like /node/<nodeip>/<data> right?
+def post(nodeip, data):
+    print( f"Node Request: {nodeip}, Post: {data}")
+    return Response(status=200)
+
+
 # Planning - https://www.geeksforgeeks.org/python/flask-app-routing/ https://www.geeksforgeeks.org/python/flask-app-routing/
 # Can I use POST requests to Flask to send data? I assume I can
 '''
