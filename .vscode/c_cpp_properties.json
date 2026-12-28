@@ -360,6 +360,8 @@
                 "C:\\Users\\crowf\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.3.12\\libraries\\WiFi\\src",
                 "C:\\Users\\crowf\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.3.12\\libraries\\Network\\src",
                 "C:\\Users\\crowf\\Documents\\Arduino\\libraries\\DHT_sensor_library",
+                "C:\\Users\\crowf\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.3.12\\libraries\\HTTPClient\\src",
+                "C:\\Users\\crowf\\AppData\\Local\\Arduino15\\packages\\esp32\\hardware\\esp32\\3.3.12\\libraries\\NetworkClientSecure\\src",
                 "C:\\Users\\crowf\\Documents\\Arduino\\libraries\\Adafruit_Unified_Sensor",
                 "C:\\Users\\crowf\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp-x32\\2601\\xtensa-esp-elf\\include\\c++\\14.2.0",
                 "C:\\Users\\crowf\\AppData\\Local\\Arduino15\\packages\\esp32\\tools\\esp-x32\\2601\\xtensa-esp-elf\\include\\c++\\14.2.0\\xtensa-esp-elf\\esp32",

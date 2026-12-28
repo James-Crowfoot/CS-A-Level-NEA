@@ -2,7 +2,6 @@ from flask import Flask, render_template, Response
 from bootmessages import *
 from colorama import Fore
 import sys
-import psutil
 from math import trunc
 
 # Self made external subroutines to streamline code and modulise it
@@ -23,8 +22,21 @@ def index():
 def monitoring():
     return render_template("monitoring.html") #returns monitoring.html when /monitoring is accessed
 
-@app.route('/nodes') 
+@app.route('/nodes', methods=['GET', 'POST']) # sets up path that can handle post and get requests
 def nodes():
+    
+
+    if Flask.request.method == 'POST':
+        if Flask.request.form.get('output1') == 'ON':
+            print("on")
+            pass # do something
+        elif  Flask.request.form.get('output1') == 'OFF':
+            print("off") # do something else
+        else:
+            pass # unknown
+    elif Flask.request.method == 'GET':
+        return render_template('nodes.html', form=Flask.form)
+    
     return render_template("nodes.html")
 
 @app.route('/server') 
