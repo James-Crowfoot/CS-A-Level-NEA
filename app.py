@@ -1,4 +1,4 @@
-from flask import Flask, render_template, Response
+from flask import Flask, render_template, Response, request
 from bootmessages import *
 from colorama import Fore
 import sys
@@ -26,16 +26,16 @@ def monitoring():
 def nodes():
     
 
-    if Flask.request.method == 'POST':
-        if Flask.request.form.get('output1') == 'ON':
+    if request.method == 'POST':
+        if request.form.get('output1') == 'ON':
             print("on")
             pass # do something
-        elif  Flask.request.form.get('output1') == 'OFF':
+        elif  request.form.get('output1') == 'OFF':
             print("off") # do something else
         else:
             pass # unknown
-    elif Flask.request.method == 'GET':
-        return render_template('nodes.html', form=Flask.form)
+    elif request.method == 'GET':
+        return render_template('nodes.html')
     
     return render_template("nodes.html")
 
