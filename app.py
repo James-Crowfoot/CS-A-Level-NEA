@@ -3,9 +3,11 @@ from bootmessages import *
 from colorama import Fore
 import sys
 from math import trunc
+import requests
 
 # Self made external subroutines to streamline code and modulise it
 from systemMonitor import * # Fetches all subroutines from systemMonitor.py
+from colourprint import colprint
 
 app = Flask(__name__)
 __name__ = 'main'
@@ -24,14 +26,13 @@ def monitoring():
 
 @app.route('/nodes', methods=['GET', 'POST']) # sets up path that can handle post and get requests
 def nodes():
-    
-
     if request.method == 'POST':
         if request.form.get('output1') == 'ON':
-            print("on")
-            pass # do something
+            colprint("Fgreen","ON")
+            response = requests.get("http://192.168.137.203:80/on")
+            print(response.status_code)
         elif  request.form.get('output1') == 'OFF':
-            print("off") # do something else
+            colprint("Fyellow","OFF") # do something else
         else:
             pass # unknown
     elif request.method == 'GET':

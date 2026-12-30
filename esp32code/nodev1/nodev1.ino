@@ -89,6 +89,9 @@ void loop() { //runs indefinitely
             serverName = "http://192.168.1.78:5000/node/128/"; //switch to laptop hotspot ip
         }
         else if (serverName = "http://192.168.1.78:5000/node/128"){
+            serverName = "http://192.168.137.229:5000/node/128/"; //set back to mobile hotspot ip
+        }
+        else if (serverName = "http://192.168.137.229:5000/node/128"){
             serverName = "http://10.217.45.93:5000/node/128/"; //set back to mobile hotspot ip
         }
     }
