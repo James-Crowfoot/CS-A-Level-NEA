@@ -1,0 +1,2 @@
+nodeip, nodename, type, fingerprint
+192.168.137.203, test, singleinp-temp, 128

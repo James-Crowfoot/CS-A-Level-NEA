@@ -29,10 +29,12 @@ def nodes():
     if request.method == 'POST':
         if request.form.get('output1') == 'ON':
             colprint("Fgreen","ON")
-            response = requests.get("http://192.168.137.203:80/on")
+            response = requests.get("http://192.168.137.203:80/on1")
             print(response.status_code)
         elif  request.form.get('output1') == 'OFF':
-            colprint("Fyellow","OFF") # do something else
+            colprint("Fyellow","OFF")
+            response = requests.get("http://192.168.137.203:80/off1")
+            print(response.status_code)
         else:
             pass # unknown
     elif request.method == 'GET':

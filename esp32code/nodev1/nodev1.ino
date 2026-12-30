@@ -47,13 +47,18 @@ void setup() { //this code runs once when it is powered on
 
     pinMode(outputA,OUTPUT); //sets up output A as an output pin as opposed to input.
 
-    server.on("/on", HTTP_GET, [](AsyncWebServerRequest *request){ //what happens when the server recieves a request on /on
-    Serial.println("blinky blink"); //outputs to serial monitor that a request has been received
+    server.on("/on1", HTTP_GET, [](AsyncWebServerRequest *request){ //what happens when the server recieves a request on /on1
+    Serial.println("output A on"); //outputs to serial monitor that a request has been received
     digitalWrite(outputA,HIGH); //sets the output to high
-    delay(500); // waits 0.5 seconds
-    digitalWrite(outputA,LOW); //sets back to low again
     request->send(200, "text/plain", "OK"); //returns the Status code 200, and OK to tell the server that it has occurred successfully. 
     });
+    
+    server.on("/off1", HTTP_GET, [](AsyncWebServerRequest *request){ //what happens when the server recieves a request on /off1
+    Serial.println("output A off"); //outputs to serial monitor that a request has been received
+    digitalWrite(outputA,LOW); //sets the output to low
+    request->send(200, "text/plain", "OK"); //returns the Status code 200, and OK to tell the server that it has occurred successfully. 
+    });
+    
 
     // Start server
     server.begin(); 
