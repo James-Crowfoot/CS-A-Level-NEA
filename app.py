@@ -82,7 +82,7 @@ def im_a_teapot():
 @app.route("/node/<nodefingerprint>/<data>") 
 def post(nodefingerprint, data):
     print( f"Node Request: {nodefingerprint}, Post: {data}")
-    
+    colprint("Fyellow",str(request.environ['REMOTE_ADDR']))
     # generate checksum from data here
     checksum_local = 0
     for char in data:
@@ -103,21 +103,6 @@ def post(nodefingerprint, data):
 def post(username, post_id):
     return f"User: {username}, Post: {post_id}"
     '''
-
-@app.route("/node/<nodeip>/<data>/")
-def node_data(nodeip,data):
-    print(f"{nodeip} has sent {data}")
-    # generate checksum from data here
-    checksum_local = 0
-    for char in data:
-        checksum_local += ord(char)
-
-    checksum_local = 0 # set to 0 for testing purposes whilst I am not sending any data.
-    checksum_data = 0 
-    if checksum_local == checksum_data:
-        return "OK"
-    else:
-        return "ERROR"
 
 #return url_for("profile", username="alice") redirects to somewhere else
 
