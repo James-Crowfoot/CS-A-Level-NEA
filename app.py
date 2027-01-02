@@ -29,12 +29,27 @@ def nodes():
     if request.method == 'POST':
         if request.form.get('output1') == 'ON':
             colprint("Fgreen","ON")
-            response = requests.get("http://192.168.137.203:80/on1")
-            print(response.status_code)
+            response_status_code = 0
+            attempts = 0
+            while str(response_status_code) != "200" and attempts < 5:
+                attempts+=1
+                response = requests.get("http://192.168.137.203:80/on1")
+                print(response.status_code)
+            if attempts == 5:
+                colprint("Bred","Failure: Attempted 5 times to contact node unsuccessfully")
+            if response_status_code == 200:
+                #success
+                #set hoojamaflip to whatsit
+                print("yay")
+            
         elif  request.form.get('output1') == 'OFF':
             colprint("Fyellow","OFF")
-            response = requests.get("http://192.168.137.203:80/off1")
-            print(response.status_code)
+            while str(response_status_code) != "200" and attempts < 5:
+                attempts+=1
+                response = requests.get("http://192.168.137.203:80/on1")
+                print(response.status_code)
+            if attempts == 5:
+                colprint("Bred","Failure: Attempted 5 times to contact node unsuccessfully")
         else:
             pass # unknown
     elif request.method == 'GET':
